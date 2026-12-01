@@ -33,8 +33,9 @@ export function AuditFormWeb3() {
     const form = e.currentTarget
     const data = new FormData(form)
 
-    // Honeypot : rempli uniquement par les robots.
-    if (String(data.get('company') ?? '').trim()) {
+    // Honeypot : une case cochée uniquement par les robots. Invisible, et jamais
+    // remplie par le remplissage automatique du navigateur (contrairement à un champ texte).
+    if ((form.elements.namedItem('botcheck') as HTMLInputElement | null)?.checked) {
       setStatus('success')
       return
     }
@@ -133,8 +134,10 @@ export function AuditFormWeb3() {
         <textarea id="message" name="message" rows={3} />
       </div>
       <div className="hp" aria-hidden="true">
-        <label htmlFor="company">Ne pas remplir</label>
-        <input id="company" name="company" type="text" tabIndex={-1} autoComplete="off" />
+        <label>
+          Ne pas cocher cette case
+          <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" />
+        </label>
       </div>
       {status === 'error' && (
         <p className="form-error" role="alert">
