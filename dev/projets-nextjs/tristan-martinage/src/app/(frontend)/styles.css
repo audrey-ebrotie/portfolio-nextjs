@@ -35,7 +35,15 @@
   --radius: 28px;
 
   --wrap: 1360px;
-  --gutter: clamp(1rem, 3.5vw, 2.5rem);
+  /* Marge latérale du container. Faible sur mobile ; constante et généreuse dès
+     768px (voir plus bas) pour laisser la place aux bulles d'info des technos. */
+  --gutter: clamp(1rem, 4vw, 1.5rem);
+}
+/* Marge latérale constante de la tablette aux grands écrans. */
+@media (min-width: 768px) {
+  :root {
+    --gutter: 4.75rem;
+  }
 }
 
 *,
@@ -1758,11 +1766,8 @@ main {
 }
 
 /* ---------- Bulles des technologies ---------- */
-.ticker {
-  position: relative;
-}
 .ticker .skill {
-  position: static;
+  position: relative;
   padding: 0;
   border: 0;
 }
@@ -1788,43 +1793,43 @@ main {
   color: var(--ink);
   transform: translateY(-2px);
 }
-/* La bulle s'affiche centrée sous le ruban des technos (et non collée à chaque
-   pastille) : elle reste ainsi entièrement visible, du mobile aux grands écrans. */
+/* Bulle d'info au-dessus de la pastille survolée (desktop/tablette ≥ 768px).
+   La marge latérale constante du container lui laisse la place sans déborder. */
 .skill__tip {
   position: absolute;
   left: 50%;
-  top: calc(100% + 12px);
+  bottom: calc(100% + 12px);
   z-index: 6;
   width: max-content;
-  max-width: min(32rem, calc(100vw - 2rem));
-  padding: 0.8rem 1rem;
+  max-width: min(15rem, calc(100vw - 2rem));
+  padding: 0.75rem 0.9rem;
   background: var(--paper);
   color: var(--ink);
   border: 2.5px solid var(--ink);
   border-radius: 14px;
   box-shadow: 4px 4px 0 var(--violet);
-  font: 500 0.9rem / 1.45 var(--body);
-  text-align: center;
+  font: 500 0.875rem / 1.4 var(--body);
+  text-align: left;
   pointer-events: none;
   opacity: 0;
   visibility: hidden;
-  translate: -50% -6px;
+  translate: -50% 6px;
   transition:
     opacity 0.2s var(--ease-out),
     translate 0.25s var(--ease-out),
     visibility 0s 0.25s;
 }
-/* pointe vers le haut, vers les pastilles */
+/* petite pointe vers le bas, vers la pastille */
 .skill__tip::after {
   content: '';
   position: absolute;
   left: 50%;
-  top: -8px;
+  bottom: -8px;
   width: 12px;
   height: 12px;
   background: var(--paper);
-  border-top: 2.5px solid var(--ink);
-  border-left: 2.5px solid var(--ink);
+  border-right: 2.5px solid var(--ink);
+  border-bottom: 2.5px solid var(--ink);
   translate: -50% 0;
   rotate: 45deg;
 }
@@ -1838,6 +1843,41 @@ main {
     opacity 0.2s var(--ease-out),
     translate 0.25s var(--ease-out),
     visibility 0s;
+}
+/* Police un peu réduite sous 1280px, pour que la bulle tienne dans la marge. */
+@media (min-width: 768px) and (max-width: 1280px) {
+  .skill__tip {
+    max-width: min(13.5rem, calc(100vw - 2rem));
+    font-size: 0.8rem;
+  }
+}
+/* Mobile (< 768px) : une bulle collée à une pastille déborderait forcément de
+   l'écran étroit. On l'affiche donc en pleine largeur, sous le ruban. */
+@media (max-width: 767px) {
+  .ticker {
+    position: relative;
+  }
+  .ticker .skill {
+    position: static;
+  }
+  .skill__tip {
+    left: 0;
+    right: 0;
+    bottom: auto;
+    top: calc(100% + 10px);
+    width: auto;
+    max-width: none;
+    text-align: center;
+    translate: 0 -6px;
+  }
+  .skill__tip::after {
+    display: none;
+  }
+  .skill:hover .skill__tip,
+  .skill.is-open .skill__tip,
+  .skill:has(button:focus-visible) .skill__tip {
+    translate: 0 0;
+  }
 }
 /* ---------- Cartes projets cliquables ---------- */
 .sr-only {
