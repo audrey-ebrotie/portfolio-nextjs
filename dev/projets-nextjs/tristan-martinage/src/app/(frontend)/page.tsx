@@ -50,9 +50,31 @@ export default async function HomePage() {
     .split(' ')
     .map((w) => w[0])
     .join('')
+  const tel = c.phone ? `+33${c.phone.replace(/\D/g, '').replace(/^0/, '')}` : undefined
+
+  // Données structurées : aide les moteurs de recherche à comprendre qui est Tristan,
+  // son métier et sa zone (référencement local).
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    name: c.name,
+    description: c.role,
+    url: 'https://tristanmartinage.fr',
+    email: `mailto:${c.email}`,
+    ...(tel ? { telephone: tel } : {}),
+    areaServed: 'Lille, Hauts-de-France',
+    address: { '@type': 'PostalAddress', addressLocality: 'Lille', addressCountry: 'FR' },
+    knowsAbout: ['Next.js', 'React', 'WordPress', 'Symfony', 'SEO', 'performance web'],
+    ...(c.linkedin ? { sameAs: [c.linkedin] } : {}),
+    founder: { '@type': 'Person', name: c.name, jobTitle: 'Développeur web freelance' },
+  }
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <a className="skip" href="#contenu">
         Aller au contenu
       </a>

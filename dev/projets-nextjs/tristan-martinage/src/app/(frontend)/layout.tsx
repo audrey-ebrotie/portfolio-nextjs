@@ -5,15 +5,49 @@ import '@fontsource-variable/unbounded'
 import '@fontsource-variable/figtree'
 import './styles.css'
 
+const SITE_URL = 'https://tristanmartinage.fr'
+const TITLE = 'Tristan Martinage · Développeur web freelance à Lille'
+const DESCRIPTION =
+  'Création, maintenance et optimisation de sites web à Lille. Sites rapides et sur mesure pour indépendants, créatifs et PME. Audit de votre site offert.'
+
 export const metadata: Metadata = {
-  title: 'Tristan Martinage · Développeur web freelance à Lille',
-  description:
-    'Création, maintenance et optimisation de sites web à Lille. Sites rapides et sur mesure pour indépendants, créatifs et PME. Audit de votre site offert.',
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
+  keywords: [
+    'développeur web freelance',
+    'développeur web Lille',
+    'création de site internet Lille',
+    'refonte de site',
+    'Next.js',
+    'WordPress',
+    'Symfony',
+    'audit de site gratuit',
+  ],
+  authors: [{ name: 'Tristan Martinage', url: SITE_URL }],
+  creator: 'Tristan Martinage',
+  alternates: { canonical: '/' },
   openGraph: {
-    title: 'Tristan Martinage · Développeur web freelance à Lille',
-    description: 'Sites rapides et sur mesure. Audit de votre site offert.',
+    title: TITLE,
+    description: DESCRIPTION,
+    url: SITE_URL,
+    siteName: 'Tristan Martinage',
     locale: 'fr_FR',
     type: 'website',
+    images: [
+      {
+        url: '/og.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Tristan Martinage, développeur web freelance à Lille',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ['/og.jpg'],
   },
 }
 

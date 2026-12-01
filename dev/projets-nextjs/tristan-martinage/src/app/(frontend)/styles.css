@@ -46,6 +46,9 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  /* Empêche tout débordement horizontal sur mobile sans casser l'en-tête collant.
+     clip (contrairement à hidden) ne crée pas de conteneur de défilement. */
+  overflow-x: clip;
 }
 body {
   margin: 0;
@@ -53,7 +56,7 @@ body {
   color: var(--on-night);
   font: 450 var(--fs-base) / 1.6 var(--body);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 h1,
 h2,
@@ -1213,12 +1216,18 @@ main {
   font: 800 var(--fs-lg) / 1.2 var(--display);
   margin-bottom: 0.5rem;
 }
+/* Champ anti-robot masqué, sans décalage hors écran (évite tout débordement). */
 .hp {
   position: absolute;
-  left: -9999px;
   width: 1px;
   height: 1px;
+  padding: 0;
+  margin: -1px;
   overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 @media (max-width: 860px) {
   .audit {
@@ -1825,28 +1834,31 @@ main {
     translate 0.25s var(--ease-out),
     visibility 0s;
 }
-/* Bulles des pastilles en bord d'écran : on les aligne pour ne pas déborder */
+/* Sur mobile, une petite bulle calée sur une pastille déborderait forcément de
+   l'écran selon sa position. On la cale donc sur toute la largeur du ruban,
+   juste en dessous : elle reste toujours entièrement visible. */
 @media (max-width: 720px) {
-  .ticker .skill:nth-child(odd) .skill__tip {
+  .ticker {
+    position: relative;
+  }
+  .ticker .skill {
+    position: static;
+  }
+  .ticker .skill__tip {
     left: 0;
-    translate: 0 6px;
-  }
-  .ticker .skill:nth-child(odd) .skill__tip::after {
-    left: 1.5rem;
-  }
-  .ticker .skill:nth-child(even) .skill__tip {
-    left: auto;
     right: 0;
-    translate: 0 6px;
+    width: auto;
+    max-width: none;
+    top: calc(100% + 10px);
+    bottom: auto;
+    translate: 0 -6px;
   }
-  .ticker .skill:nth-child(even) .skill__tip::after {
-    left: auto;
-    right: 1.5rem;
-    translate: 0 0;
+  .ticker .skill__tip::after {
+    display: none;
   }
-  .ticker .skill:nth-child(n):hover .skill__tip,
-  .ticker .skill:nth-child(n).is-open .skill__tip,
-  .ticker .skill:nth-child(n):has(button:focus-visible) .skill__tip {
+  .ticker .skill:hover .skill__tip,
+  .ticker .skill.is-open .skill__tip,
+  .ticker .skill:has(button:focus-visible) .skill__tip {
     translate: 0 0;
   }
 }
