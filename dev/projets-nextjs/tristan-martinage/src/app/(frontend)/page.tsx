@@ -7,7 +7,8 @@ import { RevealOnScroll } from '@/components/RevealOnScroll'
 import { BackToTop } from '@/components/BackToTop'
 import { MobileMenu } from '@/components/MobileMenu'
 import { SkillTags } from '@/components/SkillTags'
-import { ContactCard } from '@/components/ContactCard'
+import { ProjectCover } from '@/components/ProjectCover'
+import { AuditFormWeb3 } from '@/components/AuditFormWeb3'
 import { CurrentYear } from '@/components/CurrentYear'
 
 // Version statique : pas de formulaire (il demande un serveur Node), contact direct à la place.
@@ -245,19 +246,13 @@ export default async function HomePage() {
                     ['--tint-ink' as string]: inkOn(p.color),
                   }}
                 >
-                  {p.cover ? (
-                    <Image
-                      src={p.cover.url}
-                      alt={p.cover.alt || `Capture du site ${p.title}`}
-                      width={p.cover.width ?? 1600}
-                      height={p.cover.height ?? 1000}
-                      sizes="(max-width: 760px) 100vw, 33vw"
-                    />
-                  ) : (
-                    <span className="project__placeholder" aria-hidden="true">
-                      {p.title}
-                    </span>
-                  )}
+                  <ProjectCover
+                    src={p.cover?.url}
+                    alt={p.cover?.alt || `Aperçu du site ${p.title}`}
+                    title={p.title}
+                    width={p.cover?.width}
+                    height={p.cover?.height}
+                  />
                   {p.url && (
                     <span className="project__visit" aria-hidden="true">
                       Voir le site
@@ -355,9 +350,7 @@ export default async function HomePage() {
               ))}
             </ul>
           </div>
-          <div className="audit__form">
-            {STATIC_SITE ? <ContactCard email={c.email} phone={c.phone} /> : <AuditForm />}
-          </div>
+          <div className="audit__form">{STATIC_SITE ? <AuditFormWeb3 /> : <AuditForm />}</div>
         </section>
 
         {/* ---------- Pourquoi / Parcours ---------- */}

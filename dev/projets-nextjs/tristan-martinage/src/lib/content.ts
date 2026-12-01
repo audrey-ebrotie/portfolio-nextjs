@@ -21,19 +21,33 @@ export type ProjectCard = {
   cover?: { url: string; alt: string; width?: number | null; height?: number | null } | null
 }
 
+// Version statique (pnpm build:static) : le contenu est lu directement depuis
+// le code (defaults.ts), jamais depuis la base, pour un rendu reproductible.
+const STATIC = process.env.NEXT_PUBLIC_STATIC_SITE === '1'
+
 const media = (m: number | Media | null | undefined) =>
   m && typeof m === 'object' && m.url
     ? { url: m.url, alt: m.alt, width: m.width, height: m.height }
     : null
 
+// Image de secours rangée dans public/projects/ (ex. /projects/ianwill.jpg).
+// Utilisée tant qu'aucune capture n'a été envoyée dans l'admin. Le fichier peut
+// ne pas encore exister : le composant ProjectCover affiche alors la vignette colorée.
+const staticCover = (slug: string, title: string) => {
+  const d = projectsDefaults.find((p) => p.slug === slug)
+  return d?.cover ? { url: d.cover, alt: `Aperçu du site ${title}` } : null
+}
+
 /** Tout le contenu éditable, avec repli sur les valeurs par défaut si la base est vide. */
 export async function getSiteContent() {
   let doc: Partial<SiteContent> = {}
-  try {
-    const payload = await getPayload({ config })
-    doc = await payload.findGlobal({ slug: 'site-content', depth: 1 })
-  } catch {
-    // base indisponible : on affiche le contenu par défaut
+  if (!STATIC) {
+    try {
+      const payload = await getPayload({ config })
+      doc = await payload.findGlobal({ slug: 'site-content', depth: 1 })
+    } catch {
+      // base indisponible : on affiche le contenu par défaut
+    }
   }
   const list = <T>(v: T[] | null | undefined, fallback: T[]) => (v && v.length ? v : fallback)
 
@@ -74,29 +88,34 @@ export async function getSiteContent() {
 export type Content = Awaited<ReturnType<typeof getSiteContent>>
 
 export async function getProjects(): Promise<ProjectCard[]> {
-  try {
-    const payload = await getPayload({ config })
-    const { docs } = await payload.find({
-      collection: 'projects',
-      where: { published: { equals: true } },
-      sort: 'order',
-      depth: 1,
-      limit: 24,
-    })
-    if (docs.length) {
-      return docs.map((p: Project) => ({
-        id: String(p.id),
-        title: p.title,
-        category: p.category,
-        excerpt: p.excerpt,
-        url: p.url,
-        color: p.color || '#1F2A44',
-        stack: p.stack?.map((s) => s.name) ?? [],
-        cover: media(p.cover),
-      }))
+  if (!STATIC)
+    try {
+      const payload = await getPayload({ config })
+      const { docs } = await payload.find({
+        collection: 'projects',
+        where: { published: { equals: true } },
+        sort: 'order',
+        depth: 1,
+        limit: 24,
+      })
+      if (docs.length) {
+        return docs.map((p: Project) => ({
+          id: String(p.id),
+          title: p.title,
+          category: p.category,
+          excerpt: p.excerpt,
+          url: p.url,
+          color: p.color || '#1F2A44',
+          stack: p.stack?.map((s) => s.name) ?? [],
+          cover: media(p.cover) || staticCover(p.slug, p.title),
+        }))
+      }
+    } catch {
+      // repli plus bas
     }
-  } catch {
-    // repli plus bas
-  }
-  return projectsDefaults.map((p) => ({ ...p, id: p.slug, cover: null }))
+  return projectsDefaults.map((p) => ({
+    ...p,
+    id: p.slug,
+    cover: p.cover ? { url: p.cover, alt: `Aperçu du site ${p.title}` } : null,
+  }))
 }

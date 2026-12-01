@@ -1,0 +1,20 @@
+CAPTURES DES PROJETS
+====================
+
+Déposez ici une image par projet, avec EXACTEMENT ces noms de fichier :
+
+  jadore-niort.jpg     ->  https://jadoreniort.fr/
+  metal-obs.jpg        ->  https://www.metalobs.com/
+  groupe-franc.jpg     ->  https://groupefranc.com/
+  remi-delecroix.jpg   ->  https://remi-delecroix.com/
+  melilli.jpg          ->  https://silver.melilli.fr/
+  ianwill.jpg          ->  https://ianwillofficial.com/
+
+Conseils :
+- Format paysage, idéalement 1600 x 1000 pixels (ratio 16:10).
+- .jpg de préférence (plus léger). Visez moins de 300 Ko par image.
+- Une capture du haut de chaque site rend très bien.
+
+Tant qu'un fichier est absent, la carte affiche la vignette colorée
+avec le nom du projet : aucune image cassée. Dès que le fichier est
+déposé avec le bon nom, la capture apparaît automatiquement.
