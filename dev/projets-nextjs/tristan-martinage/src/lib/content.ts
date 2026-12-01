@@ -57,7 +57,9 @@ export async function getSiteContent() {
     email: doc.email || siteDefaults.email,
     phone: doc.phone || siteDefaults.phone,
     linkedin: doc.linkedin || siteDefaults.linkedin,
-    photo: media(doc.photo),
+    photo:
+      media(doc.photo) ||
+      (siteDefaults.photo ? { url: siteDefaults.photo, alt: siteDefaults.name } : null),
     heroTitle: doc.heroTitle || siteDefaults.heroTitle,
     heroIntro: doc.heroIntro || siteDefaults.heroIntro,
     services: list(doc.services, siteDefaults.services),

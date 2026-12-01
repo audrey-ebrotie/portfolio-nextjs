@@ -12,6 +12,8 @@ export const siteDefaults = {
   email: 'contact@tristanmartinage.fr',
   phone: '07 62 89 33 82',
   linkedin: 'https://www.linkedin.com/in/tristan-martinage/',
+  // Photo de profil : fichier à déposer dans public/profil/ (voir le LISEZ-MOI).
+  photo: '/profil/tristan.jpg',
   heroTitle: 'Des sites rapides, faits sur mesure, qui tiennent dans le temps.',
   heroIntro:
     'Je conçois, développe et maintiens des sites pour les indépendants, les créatifs et les PME. Un seul interlocuteur, du cahier des charges à la mise en ligne, puis au suivi.',

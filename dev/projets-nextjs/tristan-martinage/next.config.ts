@@ -13,9 +13,9 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: isStatic,
     localPatterns: [
-      {
-        pathname: '/api/media/file/**',
-      },
+      { pathname: '/api/media/file/**' },
+      { pathname: '/projects/**' },
+      { pathname: '/profil/**' },
     ],
   },
   webpack: (webpackConfig) => {

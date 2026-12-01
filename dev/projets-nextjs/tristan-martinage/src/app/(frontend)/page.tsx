@@ -1,4 +1,3 @@
-import Image from 'next/image'
 import { getProjects, getSiteContent } from '@/lib/content'
 import { SpeedStat } from '@/components/SpeedStat'
 import { AuditForm } from '@/components/AuditForm'
@@ -8,6 +7,7 @@ import { BackToTop } from '@/components/BackToTop'
 import { MobileMenu } from '@/components/MobileMenu'
 import { SkillTags } from '@/components/SkillTags'
 import { ProjectCover } from '@/components/ProjectCover'
+import { ProfilePhoto } from '@/components/ProfilePhoto'
 import { AuditFormWeb3 } from '@/components/AuditFormWeb3'
 import { CurrentYear } from '@/components/CurrentYear'
 
@@ -144,11 +144,7 @@ export default async function HomePage() {
               </div>
             </div>
             <div className="collage__face">
-              {c.photo ? (
-                <Image src={c.photo.url} alt="" width={240} height={240} priority />
-              ) : (
-                <span>{initials}</span>
-              )}
+              <ProfilePhoto src={c.photo?.url} alt={c.name} initials={initials} />
             </div>
             <a href="#audit" className="bubble" tabIndex={-1}>
               Audit de votre site offert !

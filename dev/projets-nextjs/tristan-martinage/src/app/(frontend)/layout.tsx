@@ -1,5 +1,6 @@
 import React from 'react'
 import type { Metadata } from 'next'
+import Script from 'next/script'
 import '@fontsource-variable/unbounded'
 import '@fontsource-variable/figtree'
 import './styles.css'
@@ -19,11 +20,14 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr" suppressHydrationWarning>
-      <head>
-        {/* Active les animations d'entrée seulement si JavaScript tourne (évite un contenu invisible). */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-      </head>
-      <body>{children}</body>
+      <body>
+        {/* Active les animations d'entrée seulement si JavaScript tourne (évite un
+            contenu invisible sans JS). Exécuté avant l'affichage, donc sans clignotement. */}
+        <Script id="enable-js" strategy="beforeInteractive">
+          {`document.documentElement.classList.add('js')`}
+        </Script>
+        {children}
+      </body>
     </html>
   )
 }

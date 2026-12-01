@@ -1,0 +1,14 @@
+PHOTO DE PROFIL DE TRISTAN
+==========================
+
+Déposez ici la photo de profil, avec EXACTEMENT ce nom de fichier :
+
+  tristan.jpg
+
+Conseils :
+- Format carré, idéalement 480 x 480 pixels (la photo est affichée dans un rond).
+- Cadrage sur le visage, centré.
+- .jpg de préférence, moins de 200 Ko.
+
+Tant que le fichier est absent, l'accueil affiche le monogramme « TM ».
+Dès que tristan.jpg est déposé, la photo apparaît automatiquement.
