@@ -271,11 +271,11 @@ main {
   background: var(--mint);
   transform: translateY(-2px) rotate(-6deg);
 }
-@media (max-width: 720px) {
+@media (max-width: 900px) {
   .topbar__logo {
     font-size: 0;
   }
-  /* Sur mobile, seuls le bouton « Audit offert » et le burger restent dans la barre */
+  /* Sous 900px : seuls le bouton « Audit offert » et le burger restent dans la barre */
   .topbar > nav a:not(.topbar__cta),
   .topbar__icons {
     display: none;
@@ -289,7 +289,7 @@ main {
 .mobile-menu {
   display: none;
 }
-@media (max-width: 720px) {
+@media (max-width: 900px) {
   .mobile-menu {
     display: block;
   }
