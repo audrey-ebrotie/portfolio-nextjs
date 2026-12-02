@@ -116,7 +116,7 @@ export const projectsDefaults = [
       "Magazine culturel gratuit couvrant Niort et La Rochelle : musique, mode, gastronomie. Site et téléchargement des numéros.",
     url: 'https://jadoreniort.fr/',
     cover: '/projects/jadore-niort.jpg',
-    stack: ['WordPress', 'Elementor', 'SEO'],
+    stack: ['WordPress', 'Elementor'],
     color: '#FF7A5C',
   },
   {
@@ -127,7 +127,7 @@ export const projectsDefaults = [
       'Webzine metal : chroniques, interviews, comptes rendus de concerts, et le magazine papier en téléchargement.',
     url: 'https://www.metalobs.com/',
     cover: '/projects/metal-obs.jpg',
-    stack: ['WordPress', 'Sur mesure'],
+    stack: ['WordPress', 'Elementor'],
     color: '#15123A',
   },
   {
@@ -137,7 +137,7 @@ export const projectsDefaults = [
     excerpt: "Site vitrine d'un cabinet d'architectes, galeries de réalisations plein écran.",
     url: 'https://groupefranc.com/',
     cover: '/projects/groupe-franc.jpg',
-    stack: ['WordPress', 'Performance'],
+    stack: ['WordPress', 'Elementor'],
     color: '#7B4FE0',
   },
   {
@@ -148,7 +148,7 @@ export const projectsDefaults = [
       'Photographe et vidéaste de mariage à Lille : galeries photo et vidéo, témoignages, contact. Images optimisées pour charger vite.',
     url: 'https://remi-delecroix.com/',
     cover: '/projects/remi-delecroix.jpg',
-    stack: ['WordPress', 'Optimisation images'],
+    stack: ['Symfony', 'EasyAdmin'],
     color: '#FFD45E',
   },
   {
@@ -159,7 +159,7 @@ export const projectsDefaults = [
       "Boutique en ligne de l'orfèvre Olivier Melilli : bijoux et objets en argent forgés main, d'inspiration végétale, et stages d'initiation.",
     url: 'https://silver.melilli.fr/',
     cover: '/projects/melilli.jpg',
-    stack: ['WooCommerce', 'E-commerce'],
+    stack: ['WordPress', 'Elementor', 'WooCommerce'],
     color: '#7CE8CF',
   },
   {
@@ -169,7 +169,7 @@ export const projectsDefaults = [
     excerpt: 'Site du groupe de metalcore : musique, clips, dates de concert et boutique officielle.',
     url: 'https://ianwillofficial.com/',
     cover: '/projects/ianwill.jpg',
-    stack: ['WordPress', 'Boutique'],
+    stack: ['Next.js', 'Symfony', 'EasyAdmin'],
     color: '#2D2770',
   },
 ]
